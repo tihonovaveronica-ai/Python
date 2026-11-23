@@ -68,6 +68,7 @@ class Program
                     result=string.Concat(chasti);
                 }
                 Console.WriteLine($"Результирующая строка: {result}");
+                Console.WriteLine(" ");
             }
             else
             {

@@ -1,0 +1,162 @@
+﻿Тихонова Вероника ИБ02/26б
+Тема №7
+
+С#
+
+using System;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Principal;
+using Microsoft.VisualBasic;
+//задача 7.10
+class Program
+{
+    static char[] sep = { ' ', '.', ',', ';', ':', '!', '?', '-', '(', ')', '[', ']', '{', '}', '"', '\'' }; //возможные разделители
+    static void Main()
+    {
+      int x=vv_ch("Введите номер слова: ");
+      int y=vv_ch("Введите номер слова: ");
+      int n=vv_ch("введите количество строк: ");
+      res(x,y,n);
+    }
+    static int vv_ch(string name)
+    {
+        //ф-ция для ввода числа с проверкой
+        while (true)
+        {
+            Console.Write(name);
+            string s=Console.ReadLine();
+            if(int.TryParse(s,out int nn) && nn>0)
+                return nn;
+            Console.WriteLine("Ошибка. Введите целое число больше 0.");
+        }
+    }
+    static string[] vv_str(int n)
+    {
+        //ф-ция для ввода строк
+        string[] stroci=new string[n];
+        for (int i=0; i<n; i++)
+        {
+            Console.Write($"Введите {i+1} строку: ");
+            stroci[i]=Console.ReadLine();
+        }
+        return stroci;
+    }
+    static bool IsSep(char c) => Array.IndexOf(sep, c) >= 0;    //ф-ция для проверки: разделительный символ или нет
+    static void res(int x,int y,int n)
+    {
+        //ф-ция для формирования и вывода результата
+        string[] stroci=vv_str(n);
+        foreach(string s in stroci)
+        {
+            Console.WriteLine($"Исходная строка: {s}");
+            string result=s;
+            if (!string.IsNullOrEmpty(s))
+            {
+                //обработка ненулевых строк
+                var chasti=new List<string>();
+                var ucazatel=new List<int>();
+                for(int pos=0;pos<s.Length;)
+                {
+                    int start=pos;
+                    bool IsSepS=IsSep(s[pos]);
+                    while(pos<s.Length && IsSep(s[pos])==IsSepS)
+                        pos++;
+                    if(!IsSepS)
+                        ucazatel.Add(chasti.Count);
+                    chasti.Add(s.Substring(start,pos-start));
+                }
+                Console.WriteLine($"Количество слов: {ucazatel.Count}");
+                if(x<=ucazatel.Count && y<=ucazatel.Count)
+                {
+                    //меняем слова x и y местами
+                    (chasti[ucazatel[x-1]],chasti[ucazatel[y-1]])=(chasti[ucazatel[y-1]],chasti[ucazatel[x-1]]);
+                    result=string.Concat(chasti);
+                }
+                Console.WriteLine($"Результирующая строка: {result}");
+                Console.WriteLine(" ");
+            }
+            else
+            {
+                //обработка нулевых/пустых строк
+                Console.WriteLine("Количество слов в этой строке: 0");
+                Console.WriteLine($"Результирующая строка: {result}");
+            }
+        }
+    }
+}
+
+
+
+
+
+using System;
+using Microsoft.VisualBasic;
+using System.Collections.Generic;
+//Задача 7.16
+class Program
+{
+    static void Main()
+    {
+        int n=vv_ch("Введите кол-во строк: ");
+        res(n);
+    }
+    static int vv_ch(string name)
+    {
+        //ф-ция для ввода натурального числа с проверкой
+        while (true)
+        {
+            Console.Write(name);
+            string s=Console.ReadLine();
+            if(int.TryParse(s,out int nn) && nn>0)
+                return nn;
+            Console.WriteLine("Ошибка. Введите целое число больше 0.");
+        }
+    }
+    static List<string> vv_str(int n)
+    {
+        //ф-ция для воода строк(без учета пустой)
+        List<string> stroki=new List<string>();
+        for(int i=0; i<n; i++)
+        {
+            while (true)
+            {
+                Console.Write($"Введите {i+1} строку: ");
+                string? s=Console.ReadLine();
+                if(!string.IsNullOrEmpty(s))
+                {
+                    stroki.Add(s);
+                    break;
+                }
+                Console.WriteLine("Ошибка. Введена пустая строка");
+            }
+        }
+        return stroki;
+    }
+    static void res(int n)
+    {
+       //ф-ция для формирования и вывода результата
+       var stroki=vv_str(n);
+       Console.WriteLine("Подходящие строки: ");
+       int num=0, res=0;
+       foreach(string s in stroki)
+        {
+            num++;
+            var chisla=new List<int>();
+            foreach(char c in s)
+                if (char.IsDigit(c))
+                    chisla.Add(c - '0');
+            if(chisla.Count>0)
+            {
+                bool vozrast = chisla.Zip(chisla.Skip(1), (a, b) => a >= b).All(x => x==true);
+                bool ubiva = chisla.Zip(chisla.Skip(1), (a, b) => a <= b).All(x => x==true);
+                if(vozrast || ubiva)
+                {
+                    Console.WriteLine($"Строка {num}: {s}");
+                    res++;
+                }
+            }
+        }
+        if (res==0)
+            Console.WriteLine("Подходящих строк нет.");
+    }
+}

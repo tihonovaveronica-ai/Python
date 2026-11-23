@@ -1,0 +1,73 @@
+﻿Тема №7
+Выполнила Москаленко Карина ИБ02
+
+Python
+
+#задача 7.4
+delimiters = " .,!?;:-()[]{}\"'«»"
+
+n = int(input())
+lines = []
+for i in range(n):
+    lines.append(input())
+
+for line in lines:
+    words = []
+    current_word = ""
+
+    for ch in line:
+        if ch not in delimiters:
+            current_word += ch
+        else:
+            if current_word != "":
+                words.append(current_word)
+                current_word = ""
+
+    if current_word != "":
+        words.append(current_word)
+
+    print("Исходная строка:", line)
+    print("Количество слов:", len(words))
+    print("Слова:", ", ".join(words))
+    print("-" * 30)
+
+
+#Задача 7.14
+n = int(input())
+lines = []
+for i in range(n):
+    lines.append(input())
+
+for line in lines:
+    stack = []
+    is_correct = True
+
+    for ch in line:
+        if ch == "(" or ch == "[" or ch == "{":
+            stack.append(ch)
+        elif ch == ")" or ch == "]" or ch == "}":
+            if len(stack) == 0:
+                is_correct = False
+                break
+
+            last_open = stack.pop()
+            if ch == ")" and last_open != "(":
+                is_correct = False
+                break
+            if ch == "]" and last_open != "[":
+                is_correct = False
+                break
+            if ch == "}" and last_open != "{":
+                is_correct = False
+                break
+
+    if len(stack) > 0:
+        is_correct = False
+
+    print("Исходная строка:", line)
+    if is_correct:
+        print("Заключение: ПРАВИЛЬНО")
+    else:
+        print("Заключение: ОШИБКА")
+    print("-" * 30)
+
