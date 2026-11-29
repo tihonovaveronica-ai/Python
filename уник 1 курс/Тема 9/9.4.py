@@ -7,7 +7,7 @@ def vv_date(name):
         try:
             return datetime.strptime(s, "%d.%m.%Y").date()
         except ValueError:
-            print("Ошибка. Введите дату в нужном формате. ")
+            print("Ошибка. Введите дату в формате ДД.ММ.ГГГГ ")
 def res():
     #для формиования и вывода результата
     today=date.today()

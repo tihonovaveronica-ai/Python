@@ -10,7 +10,8 @@ def vv_datetime(name):
             print("Ошибка. Введите дату и время в формате ДД.ММ.ГГГГ ЧЧ:ММ.")
 def res():
     dt=vv_datetime("Введите дату и время (ДД.ММ.ГГГГ ЧЧ:ММ): ")
-    schedule = {0: None,
+    schedule = {
+    0: None,
     1: (time(9, 0),  time(21, 0)),
     2: (time(9, 0),  time(21, 0)),
     3: (time(9, 0),  time(21, 0)),

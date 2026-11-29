@@ -1,0 +1,135 @@
+﻿Тихонова Вероника ИБ02/26б
+Тема №9
+
+C#
+
+using System;
+using System.Runtime.CompilerServices;
+using Microsoft.VisualBasic;
+using System.Globalization;
+//задача9.8
+class Program
+{
+    static void Main()
+    {
+        res();
+    }
+    static TimeSpan vv_time(string name)
+    {
+        //ф-ция для ввода и обработки времени в формате ЧЧ:ММ
+        while (true)
+        {
+            Console.Write(name);
+            string s=Console.ReadLine();
+            if(TimeSpan.TryParseExact(s.Trim(), @"hh\:mm", CultureInfo.InvariantCulture, out TimeSpan news))
+            {
+                return news;
+            }
+            Console.WriteLine("Ошибка. Введите время в формате ЧЧ:ММ. ");
+        }
+    }
+    static void res()
+    {
+        //для формирования и вывода результата
+        TimeSpan start=vv_time("Введите время начала уроков в формате ЧЧ:ММ: ");
+        TimeSpan finish=vv_time("Введите время конца уроков в формате ЧЧ:ММ: ");
+        if (finish <= start)
+        {
+            Console.WriteLine("Ошибка: время окончания должно быть позже начала.");
+            return;
+        }
+        var lessonLen  = TimeSpan.FromMinutes(45);
+        var breakLen   = TimeSpan.FromMinutes(10);
+        var lunchLen   = TimeSpan.FromMinutes(30);
+        var lunchFrom  = TimeSpan.FromHours(13);
+        var lunchTo    = TimeSpan.FromHours(14);
+        TimeSpan current = start;
+        bool lunchDone = false;
+        int n=1;
+        while(current<finish)
+        {
+            TimeSpan dlit=(finish-current)<lessonLen ? (finish-current): lessonLen;
+            TimeSpan lessonEnd=current+dlit;
+            Console.WriteLine($"урок: {n} | начало: {current:hh\\:mm} | конец: {lessonEnd:hh\\:mm}");
+            n++;
+            current=lessonEnd;
+            if(current>=finish)
+                break;
+            if (!lunchDone && current>=lunchFrom && current<lunchTo)
+            {
+                current+=lunchLen;
+                lunchDone=true;
+            }
+            else
+                current+=breakLen;
+        }
+    }
+}
+
+
+
+
+
+
+
+using System;
+using System.Collections.Specialized;
+using Microsoft.VisualBasic;
+using System.Globalization;
+//задача 9.12
+class Program
+{
+    static void Main()
+    {
+        res();
+    }
+    static DateTime vv_datetime(string name)
+    {
+        while (true)
+        {
+            Console.Write(name);
+            string s=Console.ReadLine();
+            if(s!= null && DateTime.TryParseExact(s.Trim(),"dd.MM.yyyy HH:mm",CultureInfo.InvariantCulture,DateTimeStyles.None, out DateTime dt))
+                return dt;
+            Console.WriteLine("Ошибка. Введите дату и время в формате ДД.ММ.ГГГГ ЧЧ:ММ.");
+        }
+    }
+    static void res()
+    {
+        DateTime dt=vv_datetime("Введите дату и время (ДД.ММ.ГГГГ ЧЧ:ММ): ");
+        TimeSpan? start = null, finish = null;
+        switch(dt.DayOfWeek)
+        {
+            case DayOfWeek.Monday:
+                break;
+            case DayOfWeek.Tuesday:
+            case DayOfWeek.Wednesday:
+            case DayOfWeek.Thursday:
+            case DayOfWeek.Friday:
+                start=new TimeSpan(9,0,0);
+                finish=new TimeSpan(21,0,0);
+                break;
+             case DayOfWeek.Saturday:
+                start=new TimeSpan(10, 0, 0);
+                finish=new TimeSpan(21, 0, 0);
+                break;
+            case DayOfWeek.Sunday:
+                start=new TimeSpan(10, 0, 0);
+                finish=new TimeSpan(18, 0, 0);
+                break; 
+        }
+        if(start==null || finish==null)
+        {
+            Console.WriteLine("Музей не работает");
+            return;
+        }
+        TimeSpan timen=dt.TimeOfDay;
+        if(timen>=finish.Value || timen<start.Value)
+        {
+            Console.WriteLine("Музей не работает");
+            return;
+        }
+        TimeSpan close=finish.Value-timen;
+        Console.WriteLine($"До конца работы музея осталось {close:hh\\:mm}");
+    }
+}
