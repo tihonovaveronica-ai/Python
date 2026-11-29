@@ -25,6 +25,7 @@ class Program
     }
     static void res()
     {
+        //для формирования и вывода результата
         TimeSpan start=vv_time("Введите время начала уроков в формате ЧЧ:ММ: ");
         TimeSpan finish=vv_time("Введите время конца уроков в формате ЧЧ:ММ: ");
         if (finish <= start)

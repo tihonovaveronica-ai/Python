@@ -5,8 +5,7 @@ def vv_date(name):
     while True:
         s=input(name)
         try:
-            vvod=datetime.strptime(s, "%d.%m.%Y").date()
-            return vvod
+            return datetime.strptime(s, "%d.%m.%Y").date()
         except ValueError:
             print("Ошибка. Введите дату в нужном формате. ")
 def res():
